@@ -20,7 +20,7 @@ const INITIAL_STATE: AppState = {
   username: '',
   habits: [INITIAL_HABIT],
   captionStyle: {
-    fontSize: 'text-5xl',
+    fontSize: 'text-3xl',
     color: '#4f46e5',
     fontFamily: 'font-hand'
   },

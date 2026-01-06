@@ -41,7 +41,7 @@ export const Poster: React.FC<PosterProps> = ({ username, habits, captionStyle, 
         />
 
         <header className="mb-16 border-b-4 border-black pb-8 relative z-10 text-center">
-          <h1 className="font-hand text-8xl font-bold text-gray-900 leading-none mb-6">
+          <h1 className="font-hand text-5xl font-bold text-gray-900 leading-none mb-6">
             Do It Anyway
           </h1>
           <div className="inline-block">
