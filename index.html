@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Do It Anyway - Habit Poster Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Dancing+Script:wght@400..700&family=Indie+Flower&family=Inter:wght@400..700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+      @media print {
+        @page {
+          /* Size is injected dynamically via JS */
+          margin: 0;
+        }
+        
+        body {
+          margin: 0;
+          padding: 0;
+          background: white;
+        }
+
+        /* Hide everything by default */
+        body > * {
+          display: none !important;
+        }
+
+        /* Only show the root, but hide its children except the poster */
+        #root {
+          display: block !important;
+        }
+        
+        #root > * {
+          display: none !important;
+        }
+
+        /* Specifically target the print area and make it visible/positioned */
+        .print-area {
+          display: block !important;
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          width: 100% !important;
+          height: auto !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: visible !important;
+          background: white !important;
+        }
+
+        .print-area > div {
+          transform: none !important; /* Remove scaling */
+        }
+
+        .print-container {
+          width: 100% !important;
+          max-width: none !important;
+          min-height: 100vh !important;
+          box-shadow: none !important;
+          margin: 0 !important;
+          border: none !important;
+          padding: 15mm !important;
+        }
+
+        /* Hide sidebar explicitly just in case */
+        aside {
+          display: none !important;
+        }
+      }
+
+      .font-hand { font-family: 'Caveat', cursive; }
+      .font-indie { font-family: 'Indie Flower', cursive; }
+      .font-dancing { font-family: 'Dancing Script', cursive; }
+      .font-patrick { font-family: 'Patrick Hand', cursive; }
+      .font-sans { font-family: 'Inter', sans-serif; }
+      .font-serif { font-family: 'Playfair Display', serif; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
