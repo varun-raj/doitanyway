@@ -12,6 +12,27 @@ interface PosterProps {
 
 export const Poster: React.FC<PosterProps> = ({ username, habits, captionStyle, headingStyle, paperSize }) => {
   const dimensions = PAPER_DIMENSIONS[paperSize];
+  
+  // Calculate available dimensions for boxes
+  // Convert mm to pixels (1mm ≈ 3.7795px at 96 DPI)
+  const mmToPx = 3.7795;
+  const padding = 15; // 15mm on each side
+  const paddingPx = padding * mmToPx * 2; // Total padding (top + bottom)
+  
+  const paperWidthMm = parseFloat(dimensions.width);
+  const paperHeightMm = parseFloat(dimensions.height);
+  const availableWidthPx = (paperWidthMm - padding * 2) * mmToPx;
+  const availableHeightPx = (paperHeightMm - padding * 2) * mmToPx;
+  
+  // Estimate header height (~120px) and footer (~30px), gaps between sections (12px)
+  const headerHeightPx = 120;
+  const footerHeightPx = 30;
+  const gapsPx = 12; // 6px gap * 2 gaps between 3 sections
+  const sectionHeightPx = (availableHeightPx - headerHeightPx - footerHeightPx - gapsPx) / 3;
+  
+  // Heading takes about 50px including margins
+  const headingHeightPx = 50;
+  const gridHeightPx = sectionHeightPx - headingHeightPx;
 
   return (
     <>
@@ -24,11 +45,11 @@ export const Poster: React.FC<PosterProps> = ({ username, habits, captionStyle, 
         }`}
       </style>
       <div 
-        className="print-container bg-white mx-auto shadow-2xl transition-all duration-500 ease-in-out relative overflow-hidden"
+        className="print-container bg-white mx-auto shadow-2xl transition-all duration-500 ease-in-out relative overflow-hidden flex flex-col"
         style={{
           width: dimensions.width,
-          minHeight: dimensions.height,
-          padding: '20mm', // Standard print margin
+          height: dimensions.height,
+          padding: '15mm', // Reduced print margin
         }}
       >
         {/* Decorative background element - subtle dot grid */}
@@ -40,8 +61,8 @@ export const Poster: React.FC<PosterProps> = ({ username, habits, captionStyle, 
           }}
         />
 
-        <header className="mb-16 border-b-4 border-black pb-8 relative z-10 text-center">
-          <h1 className="font-hand text-5xl font-bold text-gray-900 leading-none mb-6">
+        <header className="mb-8 border-b-4 border-black pb-4 relative z-10 text-center flex-shrink-0">
+          <h1 className="font-hand text-5xl font-bold text-gray-900 leading-none mb-3">
             Do It Anyway
           </h1>
           <div className="inline-block">
@@ -54,19 +75,25 @@ export const Poster: React.FC<PosterProps> = ({ username, habits, captionStyle, 
           </div>
         </header>
 
-        <div className="relative z-10 flex flex-col gap-12">
+        <div className="relative z-10 flex flex-col gap-6 flex-1 min-h-0">
           {habits.length === 0 ? (
             <div className="text-center py-20 text-gray-300 font-hand text-4xl border-4 border-dashed border-gray-200 rounded-xl">
               Add habits from the sidebar to see them here!
             </div>
           ) : (
             habits.map((habit) => (
-              <PosterGrid key={habit.id} habit={habit} headingStyle={headingStyle} />
+              <PosterGrid 
+                key={habit.id} 
+                habit={habit} 
+                headingStyle={headingStyle}
+                availableWidth={availableWidthPx}
+                availableHeight={gridHeightPx}
+              />
             ))
           )}
         </div>
 
-        <footer className="absolute bottom-6 left-0 w-full text-center text-gray-300 font-hand text-lg z-10 print:bottom-4">
+        <footer className="absolute bottom-4 left-0 w-full text-center text-gray-300 font-hand text-base z-10">
           Keep going. You got this.
         </footer>
       </div>
